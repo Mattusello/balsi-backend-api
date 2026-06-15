@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+    postgres:
+        image: postgres:16-alpine
+        container_name: balsi_postgres
+        restart: always
+        environment:
+            POSTGRES_USER: laravel_user
+            POSTGRES_PASSWORD: laravel_password
+            POSTGRES_DB: balsi_db
+        ports:
+            - "5432:5432"
+        volumes:
+            - balsi_postgres_data:/var/lib/postgresql/data
+
+volumes:
+    balsi_postgres_data:
